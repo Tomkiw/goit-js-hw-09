@@ -11,7 +11,14 @@ const emailEl = form.querySelector('[name="email"]');
 const messageEl = form.querySelector('[name="message"]');
 
 // Значення з local Storage
-const dataLocalSorage = JSON.parse(localStorage.getItem(STORAGE_KEY));
+let dataLocalSorage = null;
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  dataLocalSorage = saved ? JSON.parse(saved) : null;
+} catch (err) {
+  console.warn('Cannot parse saved form data:', err);
+  dataLocalSorage = null;
+}
 
 if (dataLocalSorage !== null) {
   emailEl.value = dataLocalSorage.email;
