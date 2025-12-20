@@ -70,6 +70,7 @@
 .feedback-form input {
   width: 360px;
   height: 40px;
+  padding-left: 16px;
 }
 .feedback-form input::placeholder {
   font-family: 'Montserrat', sans-serif;
@@ -78,13 +79,14 @@
   line-height: 1.5;
   letter-spacing: 0.04em;
   color: #2e2f425b;
-  padding-left: 16px;
 }
 
 .feedback-form textarea {
   resize: none;
   width: 360px;
   height: 80px;
+  padding-left: 16px;
+  padding-top: 10px;
 }
 
 .feedback-form button {
