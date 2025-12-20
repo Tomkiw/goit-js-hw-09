@@ -22,13 +22,14 @@ if (dataLocalStorage !== null) {
   formData.message = dataLocalStorage.message;
 }
 form.addEventListener('input', onForInput);
-form.addEventListener('submit', onForSumbit);
-function onForInput(event) {
+form.addEventListener('submit', onForSubmit);
+// Прибираємо пробіли на початку і вкінці за допомогою trim();
+function onForInput() {
   formData.email = emailEl.value.trim();
   formData.message = messageEl.value.trim();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
 }
-function onForSumbit(event) {
+function onForSubmit(event) {
   event.preventDefault();
   //перевіряємо поля на заповнення
   if (formData.email === '' || formData.message === '') {
